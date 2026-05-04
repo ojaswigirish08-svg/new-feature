@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLSI.AI — Mock Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'IBM Plex Sans',-apple-system,system-ui,sans-serif;font-size:13px;line-height:1.5;color:#111;background:#F5F5F3;-webkit-font-smoothing:antialiased}
+:root{
+  --w:#fff;--off:#F9F9F8;--sf:#F4F4F2;
+  --b:#EBEBEB;--b2:#D8D8D8;--b3:#C0C0C0;
+  --t:#111;--t2:#555;--t3:#888;--t4:#BBB;
+  --accent:#F97316;
+  --green:#16A34A;--gb:#F0FDF4;--gbd:#BBF7D0;
+  --red:#DC2626;--rb:#FEF2F2;--rbd:#FECACA;
+  --amber:#D97706;--ab:#FFFBEB;--abd:#FDE68A;
+  --blue:#2563EB;--bb:#EFF6FF;
+  --mono:'IBM Plex Mono','SF Mono',monospace;
+}
+
+/* ── TOP BAR ── */
+.topbar{height:50px;border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 24px;gap:14px;background:var(--w);position:sticky;top:0;z-index:10}
+.tb-logo{font-size:16px;font-weight:500;letter-spacing:-0.3px;color:var(--t)}
+.tb-logo em{color:var(--accent);font-style:normal}
+.tb-tag{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--t3);font-family:var(--mono)}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tb-link{font-size:12px;color:var(--t3);text-decoration:none;padding:5px 11px;border:1px solid var(--b);border-radius:6px;transition:all .12s;background:var(--w)}
+.tb-link:hover{border-color:var(--b2);color:var(--t2);background:var(--off)}
+
+/* ── PAGE BODY ── */
+.page{max-width:1100px;margin:0 auto;padding:32px 24px 60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+
+/* ── LEFT: CAMERA PANEL ── */
+.cam-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);margin-bottom:10px;font-family:var(--mono)}
+.cam-box{width:100%;aspect-ratio:4/3;background:var(--t);border:1px solid var(--b);border-radius:10px;overflow:hidden;position:relative}
+.cam-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--t3)}
+.cam-empty-icon{width:44px;height:44px;border-radius:10px;background:var(--sf);border:1px solid var(--b);display:flex;align-items:center;justify-content:center}
+.cam-empty-icon svg{width:20px;height:20px;opacity:.4}
+.cam-empty p{font-size:12px}
+.perm-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.perm-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--t2)}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--b2);flex-shrink:0;transition:background .3s}
+.pdot.ok{background:var(--green)}
+.pdot.no{background:var(--red)}
+.pdot.wait{background:var(--amber);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.perm-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn-ghost{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid var(--b);background:var(--w);color:var(--t2);transition:all .12s}
+.btn-ghost:hover{background:var(--off);border-color:var(--b2)}
+.mic-result{font-size:11px;color:var(--t3);margin-top:7px;min-height:16px;font-family:var(--mono)}
+
+/* ── RIGHT: SETUP ── */
+.setup{display:flex;flex-direction:column;gap:20px}
+
+.section-title{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.7px;color:var(--t3);margin-bottom:10px;font-family:var(--mono)}
+
+/* Card wrapper */
+.card{background:var(--w);border:1px solid var(--b);border-radius:10px;padding:18px}
+
+/* Hero text inside card */
+.hero-title{font-size:22px;font-weight:500;letter-spacing:-0.5px;color:var(--t);line-height:1.2;margin-bottom:6px}
+.hero-title em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:12px;color:var(--t3);line-height:1.7}
+
+/* Info pills */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.info-pill{padding:9px 10px;background:var(--off);border:1px solid var(--b);border-radius:7px;text-align:center}
+.info-pill-label{font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);font-family:var(--mono);margin-bottom:3px}
+.info-pill-val{font-size:13px;font-weight:500;color:var(--t)}
+
+/* Mode selector */
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-card{padding:11px 14px;border:1.5px solid var(--b);border-radius:8px;cursor:pointer;transition:all .12s;background:var(--w);user-select:none}
+.mode-card:hover{border-color:var(--b2);background:var(--off)}
+.mode-card.sel{border-color:var(--accent);background:#FFF7F0}
+.mode-card-title{font-size:13px;font-weight:500;color:var(--t);margin-bottom:2px}
+.mode-card-desc{font-size:11px;color:var(--t3)}
+.mode-card.sel .mode-card-title{color:var(--accent)}
+
+/* Upload zone */
+.upload-zone{border:1.5px dashed var(--b2);border-radius:9px;padding:22px 18px;text-align:center;cursor:pointer;transition:all .15s;position:relative;background:var(--off)}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);background:#FFF7F0}
+.upload-zone.done{border-color:var(--green);border-style:solid;background:var(--gb)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uz-icon{width:34px;height:34px;border-radius:8px;background:var(--w);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;margin:0 auto 9px;transition:all .15s}
+.upload-zone:hover .uz-icon,.upload-zone.drag .uz-icon{border-color:rgba(249,115,22,.3);background:#FFF7F0}
+.upload-zone.done .uz-icon{border-color:var(--gbd);background:var(--gb)}
+.uz-icon svg{width:16px;height:16px;color:var(--t3);transition:color .15s}
+.upload-zone:hover .uz-icon svg,.upload-zone.drag .uz-icon svg{color:var(--accent)}
+.upload-zone.done .uz-icon svg{color:var(--green)}
+.uz-title{font-size:13px;font-weight:500;color:var(--t2);margin-bottom:3px}
+.uz-sub{font-size:11px;color:var(--t3)}
+.uz-filename{font-size:11px;color:var(--green);margin-top:6px;font-family:var(--mono);display:none}
+
+/* Profile card */
+.profile-box{background:var(--w);border:1px solid var(--b);border-radius:9px;overflow:hidden;display:none}
+.profile-box.show{display:block}
+.profile-loading{padding:14px 16px;font-size:12px;color:var(--t3);display:flex;align-items:center;gap:8px}
+.pspinner{width:12px;height:12px;border:1.5px solid var(--b);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile-rows{display:none}
+.profile-row{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--b)}
+.profile-row:last-child{border:none}
+.pr-key{font-size:12px;color:var(--t3)}
+.pr-val{font-size:12px;font-weight:500;color:var(--t);font-family:var(--mono)}
+.pr-val.accent{color:var(--accent)}
+.not-suitable{padding:16px;display:none}
+.ns-banner{display:flex;gap:10px;padding:12px 14px;background:var(--rb);border:1px solid var(--rbd);border-radius:7px}
+.ns-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.ns-title{font-size:12px;font-weight:500;color:var(--red);margin-bottom:3px}
+.ns-msg{font-size:12px;color:#7F1D1D;line-height:1.55}
+
+/* Start button */
+.start-btn{width:100%;padding:13px;background:var(--accent);border:none;border-radius:9px;font-size:14px;font-weight:500;color:#fff;cursor:pointer;font-family:inherit;letter-spacing:-0.2px;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.start-btn:hover:not(:disabled){background:#EA580C}
+.start-btn:disabled{background:var(--b);color:var(--t3);cursor:not-allowed}
+.btn-spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;flex-shrink:0}
+
+/* Error */
+.err-msg{font-size:11px;color:var(--red);min-height:16px;text-align:center;font-family:var(--mono)}
+
+@media(max-width:780px){
+  .page{grid-template-columns:1fr;padding:20px 16px 40px;gap:24px}
+  .setup{order:-1}
+  .info-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-logo">VLSI<em>.</em>AI</div>
+  <div class="tb-tag">Mock Interview</div>
+  <div class="tb-right">
+    <a href="/admin" class="tb-link">Admin Platform →</a>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT: Camera check -->
+  <div>
+    <div class="cam-label">Camera & Mic Check</div>
+    <div class="cam-box">
+      <video id="cam-video" autoplay muted playsinline></video>
+      <div class="cam-empty" id="cam-empty">
+        <div class="cam-empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
+          </svg>
+        </div>
+        <p>Camera not active</p>
+      </div>
+    </div>
+
+    <div class="perm-list">
+      <div class="perm-row"><div class="pdot" id="dot-cam"></div>Camera access</div>
+      <div class="perm-row"><div class="pdot" id="dot-mic"></div>Microphone access</div>
+    </div>
+    <div class="perm-btns">
+      <button class="btn-ghost" onclick="reqPerms()">Allow Camera + Mic</button>
+      <button class="btn-ghost" onclick="testMic()">Test Mic</button>
+    </div>
+    <div class="mic-result" id="mic-result"></div>
+  </div>
+
+  <!-- RIGHT: Setup -->
+  <div class="setup">
+
+    <!-- Hero card -->
+    <div class="card">
+      <div class="hero-title">VLSI Mock<br><em>Interview Agent</em></div>
+      <div class="hero-sub">AI-powered adaptive technical interview. Calibrated to your domain, experience level, and the tools you've worked with. Mentor-level report at the end.</div>
+      <div class="info-grid">
+        <div class="info-pill">
+          <div class="info-pill-label">Duration</div>
+          <div class="info-pill-val">~30 min</div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-label">Questions</div>
+          <div class="info-pill-val">~20</div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-label">Input</div>
+          <div class="info-pill-val">Voice + Text</div>
+        </div>
+        <div class="info-pill">
+          <div class="info-pill-label">Report</div>
+          <div class="info-pill-val">Instant</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode -->
+    <div>
+      <div class="section-title">Interview Mode</div>
+      <div class="mode-row">
+        <div class="mode-card sel" id="mode-mock" onclick="selMode('mock')">
+          <div class="mode-card-title">Mock Practice</div>
+          <div class="mode-card-desc">Full feedback and detailed report</div>
+        </div>
+        <div class="mode-card" id="mode-real" onclick="selMode('real')">
+          <div class="mode-card-title">Real Assessment</div>
+          <div class="mode-card-desc">Results sent to recruiter</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload -->
+    <div>
+      <div class="section-title">Resume</div>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="resume-input" accept=".pdf,.docx,.doc,.txt" onchange="handleFile(event)">
+        <div class="uz-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="12" x2="12" y2="18"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <div class="uz-title">Drop your resume here or click to upload</div>
+        <div class="uz-sub">PDF, DOCX, or TXT · Max 5 MB</div>
+        <div class="uz-filename" id="uz-filename"></div>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-box" id="profile-box">
+      <div class="profile-loading" id="profile-loading">
+        <div class="pspinner"></div>
+        Analyzing resume…
+      </div>
+      <div class="profile-rows" id="profile-rows">
+        <div class="profile-row"><span class="pr-key">Name</span><span class="pr-val" id="p-name">—</span></div>
+        <div class="profile-row"><span class="pr-key">Domain</span><span class="pr-val accent" id="p-domain">—</span></div>
+        <div class="profile-row"><span class="pr-key">Level</span><span class="pr-val" id="p-level">—</span></div>
+        <div class="profile-row"><span class="pr-key">Skills</span><span class="pr-val" id="p-skills">—</span></div>
+        <div class="profile-row"><span class="pr-key">Tools</span><span class="pr-val" id="p-tools">—</span></div>
+        <div class="profile-row"><span class="pr-key">Education</span><span class="pr-val" id="p-edu">—</span></div>
+      </div>
+      <div class="not-suitable" id="not-suitable">
+        <div class="ns-banner">
+          <div class="ns-icon">⚠</div>
+          <div>
+            <div class="ns-title">Resume not eligible</div>
+            <div class="ns-msg" id="ns-msg">This interview is designed for VLSI/Semiconductor candidates.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error + Start -->
+    <div class="err-msg" id="err-msg"></div>
+    <button class="start-btn" id="start-btn" onclick="startSession()" disabled>
+      <div class="btn-spinner" id="btn-spinner"></div>
+      <span id="start-label">Upload a resume to begin</span>
+    </button>
+
+  </div>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+let resumeParsed = null, selectedMode = 'mock';
+
+// ── Permissions ──────────────────────────────────────────────────────────────
+async function reqPerms() {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    document.getElementById('cam-video').srcObject = s;
+    document.getElementById('cam-empty').style.display = 'none';
+    dot('cam', 'ok'); dot('mic', 'ok');
+  } catch(e) { dot('cam', 'no'); dot('mic', 'no'); }
+}
+function dot(n, c) { document.getElementById('dot-'+n).className = 'pdot ' + c; }
+
+async function testMic() {
+  const el = document.getElementById('mic-result');
+  el.style.color = 'var(--t3)'; el.textContent = 'Listening 3 seconds…';
+  try {
+    const s  = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = new AudioContext(), src = ac.createMediaStreamSource(s), an = ac.createAnalyser();
+    an.fftSize = 256; src.connect(an);
+    const d = new Uint8Array(an.frequencyBinCount); let max = 0;
+    const iv = setInterval(() => { an.getByteFrequencyData(d); const v = Math.max(...d); if(v > max) max = v; }, 100);
+    setTimeout(() => {
+      clearInterval(iv); s.getTracks().forEach(t => t.stop()); ac.close();
+      el.style.color = max > 10 ? 'var(--green)' : 'var(--red)';
+      el.textContent   = max > 10 ? `✓ Mic working  (peak: ${max})` : '✗ No audio detected — check mic';
+    }, 3000);
+  } catch(e) { el.style.color = 'var(--red)'; el.textContent = '✗ Microphone not available'; }
+}
+
+// ── Mode ─────────────────────────────────────────────────────────────────────
+function selMode(m) {
+  selectedMode = m;
+  document.getElementById('mode-mock').classList.toggle('sel', m === 'mock');
+  document.getElementById('mode-real').classList.toggle('sel', m === 'real');
+}
+
+// ── Drag & drop ───────────────────────────────────────────────────────────────
+const zone = document.getElementById('upload-zone');
+zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+zone.addEventListener('dragleave', ()=> zone.classList.remove('drag'));
+zone.addEventListener('drop', e => {
+  e.preventDefault(); zone.classList.remove('drag');
+  const f = e.dataTransfer.files[0]; if (f) processFile(f);
+});
+function handleFile(e) { if (e.target.files[0]) processFile(e.target.files[0]); }
+
+// ── Resume parse ──────────────────────────────────────────────────────────────
+async function processFile(file) {
+  zone.classList.add('done');
+  const fn = document.getElementById('uz-filename');
+  fn.textContent = '✓ ' + file.name; fn.style.display = 'block';
+
+  const box = document.getElementById('profile-box');
+  box.classList.add('show');
+  document.getElementById('profile-loading').style.display = 'flex';
+  document.getElementById('profile-rows').style.display    = 'none';
+  document.getElementById('not-suitable').style.display    = 'none';
+  document.getElementById('err-msg').textContent = '';
+
+  const form = new FormData(); form.append('file', file);
+  try {
+    const r = await fetch('/api/parse-resume', { method: 'POST', body: form });
+    const p = await r.json();
+    resumeParsed = p;
+    document.getElementById('profile-loading').style.display = 'none';
+
+    if (!p.is_vlsi_suitable) {
+      document.getElementById('not-suitable').style.display = 'block';
+      document.getElementById('ns-msg').textContent =
+        p.rejection_reason || 'This interview is designed for VLSI/Semiconductor candidates.';
+      setBtn(false, 'Resume not eligible');
+      return;
+    }
+
+    const dm = { analog_layout: 'Analog Layout', physical_design: 'Physical Design', design_verification: 'Design Verification' };
+    const lm = { fresh_graduate: 'Fresh Graduate', trained_fresher: 'Trained Fresher', experienced_junior: 'Exp. Junior (1–3 yr)', experienced_senior: 'Exp. Senior (3+ yr)' };
+
+    document.getElementById('profile-rows').style.display = 'block';
+    document.getElementById('p-name').textContent   = p.candidate_name || '—';
+    document.getElementById('p-domain').textContent = dm[p.domain]  || p.domain  || '—';
+    document.getElementById('p-level').textContent  = lm[p.level]   || p.level   || '—';
+    document.getElementById('p-skills').textContent = (p.skills || []).slice(0, 5).join(', ') || '—';
+    document.getElementById('p-tools').textContent  = (p.tools  || []).slice(0, 4).join(', ') || '—';
+    document.getElementById('p-edu').textContent    = p.education || '—';
+    setBtn(true, 'Start Interview');
+  } catch(e) {
+    document.getElementById('profile-loading').textContent = 'Error parsing resume. Please try again.';
+    document.getElementById('err-msg').textContent = 'Could not parse the resume. Try a different file.';
+    setBtn(false, 'Upload a resume to begin');
+  }
+}
+
+function setBtn(enabled, label) {
+  const btn = document.getElementById('start-btn');
+  btn.disabled = !enabled;
+  document.getElementById('start-label').textContent = label;
+}
+
+// ── Start session ─────────────────────────────────────────────────────────────
+async function startSession() {
+  if (!resumeParsed) return;
+  document.getElementById('btn-spinner').style.display = 'block';
+  document.getElementById('start-label').textContent   = 'Preparing interview…';
+  document.getElementById('start-btn').disabled        = true;
+  document.getElementById('err-msg').textContent       = '';
+
+  try {
+    // Always send the already-parsed JSON — reading raw PDF/DOCX gives binary garbage
+    const resumeText = JSON.stringify(resumeParsed);
+
+    const r = await fetch('/api/create-session', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ resume_text: resumeText, mode: selectedMode }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+    const { session_id } = await r.json();
+    window.location.href = `/interview?session_id=${session_id}`;
+  } catch(e) {
+    document.getElementById('btn-spinner').style.display = 'none';
+    document.getElementById('start-label').textContent   = 'Start Interview';
+    document.getElementById('start-btn').disabled        = false;
+    document.getElementById('err-msg').textContent       = 'Failed to start session. Please try again.';
+  }
+}
+</script>
+</body>
+</html>

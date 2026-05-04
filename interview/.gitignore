@@ -1,0 +1,8 @@
+.env
+.env.example
+__pycache__/
+venv/
+test_deepgram.py
+myenv/
+*.mp3
+*.safetensors
